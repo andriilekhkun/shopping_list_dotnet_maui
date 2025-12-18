@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList_Lekhkun_Andrii.Views.AddProductPage"
+             xmlns:viewModels="clr-namespace:ShoppingList_Lekhkun_Andrii.ViewModels"
+             Title="Add New Product">
+    <ContentPage.BindingContext>
+        <viewModels:ProductViewModel/>
+    </ContentPage.BindingContext>
+    
+    <VerticalStackLayout>
+        <Label Text="Name:"
+               HorizontalTextAlignment="Center"
+               FontSize="25"/>
+        <Entry Text="{Binding Name}"
+               Placeholder="Name of new product"
+               WidthRequest="366"
+               Margin="15"/>
+        <HorizontalStackLayout HorizontalOptions="Center" Spacing="20" Margin="15">
+            <Label Text="Amount:"
+                   VerticalTextAlignment="Center"
+                   FontSize="20"/>
+            <Entry Text="{Binding Amount}"/>
+            <Label Text="Unit:"
+                   VerticalTextAlignment="Center"
+                   FontSize="20"/>
+            <Entry Text="{Binding Unit}"/>
+        </HorizontalStackLayout>
+        <Label Text="Shop you buy this product in:"
+               HorizontalTextAlignment="Center"
+               FontSize="20"/>
+        <Entry Text="{Binding Shop}"
+               WidthRequest="370"
+               Margin="10"
+               Placeholder="Name of a shop"/>
+        <Button Text="Save"
+                Command="{Binding SaveCommand}"
+                WidthRequest="150"
+                FontSize="20"
+                FontAttributes="Bold"
+                Margin="15"/>
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList_Lekhkun_Andrii.Controls.ProductInListView"
+             x:Name="this"
+             BackgroundColor="Transparent">
+    <Border x:Name="productInListBorder"
+            BindingContext="{x:Reference this}"
+            StrokeThickness="2">
+        <Border.Triggers>
+            <DataTrigger TargetType="Border"
+                         Binding="{Binding Source={x:Reference this}, Path=ProductInListIsOptional}"
+                         Value="True">
+                <Setter Property="Stroke" Value="White"/>
+            </DataTrigger>
+
+            <DataTrigger TargetType="Border"
+                         Binding="{Binding Source={x:Reference this}, Path=ProductInListIsOptional}"
+                         Value="False">
+                <Setter Property="Stroke" Value="Red"/>
+            </DataTrigger>
+        </Border.Triggers>
+        <Grid ColumnDefinitions="*,*"
+              HeightRequest="80">
+            <Label TextColor="White"
+                   Grid.Column="0"
+                   FontSize="23"
+                   VerticalTextAlignment="Center"
+                   Margin="20"
+                   FontAttributes="Bold">
+                <Label.Text>
+                    <MultiBinding StringFormat="{}{0}, {1} {2}">
+                        <Binding Path="ProductInListName"/>
+                        <Binding Path="ProductInListAmount"/>
+                        <Binding Path="ProductInListUnit"/>
+                     </MultiBinding>
+                </Label.Text>
+            </Label>
+            <HorizontalStackLayout Grid.Column="1"
+                                   HorizontalOptions="End">
+                <Button Text="Buy"
+                        TextColor="Black"
+                        Grid.Column="1"
+                        WidthRequest="60"
+                        HeightRequest="45"
+                        Command="{Binding ProductInListMakeBoughtCommand}"
+                        Margin="10"/>
+                <Button Text="Change importance"
+                        Grid.Column="1"
+                        HeightRequest="45"
+                        Background="#FF5555"
+                        FontAttributes="Bold"
+                        Margin="0,0,20,0"
+                        Command="{Binding ProductInListChangeImportanceCommand}"/>
+            </HorizontalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

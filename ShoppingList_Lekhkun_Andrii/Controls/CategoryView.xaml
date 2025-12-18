@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList_Lekhkun_Andrii.Controls.CategoryView"
+             xmlns:controls="clr-namespace:ShoppingList_Lekhkun_Andrii.Controls"
+             x:Name="this"
+             HeightRequest="100"
+             BackgroundColor="Transparent">
+    <Border Stroke="White"
+            StrokeThickness="3"
+            Padding="20"
+            BindingContext="{x:Reference this}">
+        <Grid ColumnDefinitions="*,*">
+            <Label Text="{Binding CategoryName}"
+                   TextColor="White"
+                   FontSize="40"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Start"
+                   VerticalTextAlignment="Center"
+                   Grid.Column="0"
+                   />
+
+            <HorizontalStackLayout Grid.Column="1"
+                                   HorizontalOptions="End"
+                                   Spacing="15">
+                <Button Text="Add product"
+                        Grid.Column="1"
+                        WidthRequest="110"
+                        HorizontalOptions="End"
+                        Command="{Binding CategoryAddProductCommand}"/>
+                <Button Text="Expand / Collapse"
+                        Grid.Column="2"
+                        WidthRequest="150"
+                        HorizontalOptions="End"
+                        Command="{Binding CategoryExpandCollapseCommand}"/>
+            </HorizontalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

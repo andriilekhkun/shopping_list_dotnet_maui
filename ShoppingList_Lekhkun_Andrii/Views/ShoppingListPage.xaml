@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModels="clr-namespace:ShoppingList_Lekhkun_Andrii.ViewModels"
+             xmlns:controls="clr-namespace:ShoppingList_Lekhkun_Andrii.Controls"
+             x:Class="ShoppingList_Lekhkun_Andrii.Views.ShoppingListPage"
+             Title="Shopping List">
+    <ContentPage.BindingContext>
+        <viewModels:ShoppingListViewModel/>
+    </ContentPage.BindingContext>
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem Text="Import list..."
+                     Command="{Binding ImportListCommand}"/>
+        <ToolbarItem Text="Export list..."
+                     Command="{Binding ExportListCommand}"/>
+    </ContentPage.ToolbarItems>
+
+    <Grid RowDefinitions="Auto,*">
+        <HorizontalStackLayout Grid.Row="0" Margin="20">
+            <Label Text="Filter by the shop:"
+               FontSize="25"
+               FontAttributes="Bold"
+               VerticalTextAlignment="Center"/>
+            <Entry Text="{Binding SelectedShop}"
+               Placeholder="Name of the shop"
+               Margin="10,0"
+               WidthRequest="200"/>
+            <Button Text="Filter"
+                Command="{Binding FilterByShopCommand}"/>
+        </HorizontalStackLayout>
+
+        <CollectionView x:Name="shoppingListCollection"
+                        Grid.Row="1"
+                        ItemsSource="{Binding AllProductsToBuy}"
+                        Margin="20,0,20,0"
+                        SelectionMode="Single"
+                        SelectionChangedCommand="{Binding SelectProductInListCommand}"
+                        SelectionChangedCommandParameter="{Binding SelectedItem, Source={x:Reference shoppingListCollection}}">
+            <CollectionView.ItemsLayout>
+                <LinearItemsLayout Orientation="Vertical" ItemSpacing="10"/>
+            </CollectionView.ItemsLayout>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="viewModels:ProductInListViewModel">
+                    <controls:ProductInListView ProductInListId="{Binding Id}"
+                                                ProductInListName="{Binding Name}"
+                                                ProductInListAmount="{Binding Amount}"
+                                                ProductInListUnit="{Binding Unit}"
+                                                ProductInListShop="{Binding Shop}"
+                                                ProductInListIsBought="{Binding IsBought}"
+                                                ProductInListIsOptional="{Binding IsOptional}"
+                                                ProductInListMakeBoughtCommand="{Binding MakeBoughtCommand}"
+                                                ProductInListChangeImportanceCommand="{Binding ChangeImportanceCommand}"/>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

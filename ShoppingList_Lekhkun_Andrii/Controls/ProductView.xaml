@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Name="this"
+             x:Class="ShoppingList_Lekhkun_Andrii.Controls.ProductView"
+             Margin="0,0,0,60">
+    <Border x:Name="productBorder"
+            BindingContext="{x:Reference this}"
+            StrokeThickness="3">
+        <Border.Triggers>
+            <DataTrigger TargetType="Border"
+                     Binding="{Binding Source={x:Reference this}, Path=ProductIsOptional}"
+                     Value="True">
+                <Setter Property="Stroke" Value="White"/>
+            </DataTrigger>
+
+            <DataTrigger TargetType="Border"
+                     Binding="{Binding Source={x:Reference this}, Path=ProductIsOptional}"
+                     Value="False">
+                <Setter Property="Stroke" Value="Red"/>
+            </DataTrigger>
+        </Border.Triggers>
+        <Grid ColumnDefinitions="*,*">
+            <HorizontalStackLayout HorizontalOptions="Start"
+                                   Grid.Column="0"
+                                   Spacing="10">
+                <Label Text="{Binding ProductName}"
+                   FontAttributes="Bold"
+                   HorizontalTextAlignment="Start"
+                   VerticalTextAlignment="Center"
+                   Margin="15"
+                   FontSize="25"
+                   WidthRequest="190"
+                   Grid.Column="0">
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Source={x:Reference this}, Path=ProductIsBought}"
+                                     Value="True">
+                            <Setter Property="TextColor" Value="Black"/>
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Source={x:Reference this}, Path=ProductIsBought}"
+                                     Value="False">
+                            <Setter Property="TextColor" Value="White"/>
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+
+                <Label TextColor="White"
+                   Grid.Column="1"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center"
+                   FontSize="20">
+                    <Label.Text>
+                        <MultiBinding StringFormat="{}{0} {1}">
+                            <Binding Path="ProductAmount"/>
+                            <Binding Path="ProductUnit"/>
+                        </MultiBinding>
+                    </Label.Text>
+                    <Label.Triggers>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Source={x:Reference this}, Path=ProductIsBought}"
+                                     Value="True">
+                            <Setter Property="TextColor" Value="Black"/>
+                        </DataTrigger>
+                        <DataTrigger TargetType="Label"
+                                     Binding="{Binding Source={x:Reference this}, Path=ProductIsBought}"
+                                     Value="False">
+                            <Setter Property="TextColor" Value="White"/>
+                        </DataTrigger>
+                    </Label.Triggers>
+                </Label>
+                <Button Text="-"
+                        FontAttributes="Bold"
+                        HeightRequest="45"
+                        Command="{Binding ProductDecreaseCommand}"/>
+                <Button Text="+"
+                        FontAttributes="Bold"
+                        HeightRequest="45"
+                        Command="{Binding ProductIncreaseCommand}"/>
+            </HorizontalStackLayout>
+            <HorizontalStackLayout Grid.Column="3"
+                                   HorizontalOptions="End"
+                                   Padding="0,0,20,0"
+                                   Spacing="10">
+                <Button Text="Delete"
+                        HeightRequest="45"
+                        WidthRequest="130"
+                        BackgroundColor="Red"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center"
+                        Command="{Binding ProductDeleteCommand}"/>
+                <Button Text="Change importance"
+                        HeightRequest="45"
+                        Background="#FF5555"
+                        FontAttributes="Bold"
+                        Command="{Binding ProductChangeImportanceCommand}"/>
+                <Button Text="Buy"
+                        TextColor="Black"
+                        WidthRequest="60"
+                        HeightRequest="45"
+                        Command="{Binding ProductMakeBoughtCommand}"/>
+                
+            </HorizontalStackLayout>
+        </Grid>
+    </Border>
+</ContentView>

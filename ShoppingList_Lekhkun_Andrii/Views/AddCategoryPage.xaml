@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ShoppingList_Lekhkun_Andrii.Views.AddCategoryPage"
+             xmlns:viewModels="clr-namespace:ShoppingList_Lekhkun_Andrii.ViewModels"
+             Title="Add New Category">
+    <ContentPage.BindingContext>
+        <viewModels:CategoryViewModel/>
+    </ContentPage.BindingContext>
+    
+    <VerticalStackLayout Padding="20">
+        <Label Text="Enter a name for new category:"
+               HorizontalTextAlignment="Center"
+               FontSize="25"/>
+        <Entry Text="{Binding Name}"
+               Placeholder="Name of new category"
+               WidthRequest="366"
+               Margin="20"/>
+        <Button Text="Add"
+                Command="{Binding SaveCommand}"
+                WidthRequest="150"
+                FontSize="20"
+                FontAttributes="Bold"/>
+    </VerticalStackLayout>
+</ContentPage>
